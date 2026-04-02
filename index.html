@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Eman Khadim – AI & Data Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root { --bg:#000; --bg2:#0a0a0f; --purple:#7c6fcd; --purple-light:#a89ee0; --white:#fff; --gray:#8b8b9a; --card:#0f0f18; --border:rgba(124,111,205,0.15); }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;line-height:1.6;overflow-x:hidden}
+  #stars-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  nav{position:fixed;top:0;width:100%;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 3rem;background:rgba(0,0,0,0.5);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .nav-logo{font-family:'JetBrains Mono',monospace;font-size:1.1rem;color:var(--purple-light)}
+  .nav-center{display:flex;gap:2.5rem;list-style:none}
+  .nav-center a{color:var(--gray);text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.2s}
+  .nav-center a:hover{color:var(--white)}
+  .nav-resume{background:transparent;border:1px solid var(--purple);color:var(--purple-light);padding:0.5rem 1.2rem;border-radius:6px;font-size:0.85rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:0.5rem;text-decoration:none;transition:all 0.2s}
+  .nav-resume:hover{background:rgba(124,111,205,0.15);color:var(--white)}
+  .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:8rem 2rem 4rem;position:relative;z-index:1}
+  .hero-content{max-width:780px;width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:2}
+  .hero-tag{color:var(--purple);font-size:0.8rem;letter-spacing:0.18em;text-transform:uppercase;font-weight:600;margin-bottom:1.2rem;opacity:0.85}
+  .hero-greeting{font-size:clamp(2.5rem,7vw,5.5rem);font-weight:700;color:var(--white);margin-bottom:0.5rem;letter-spacing:-0.02em;text-shadow:0 0 80px rgba(124,111,205,0.3)}
+  .hero-greeting span{color:var(--purple-light)}
+  .hero-tagline{font-size:clamp(1rem,2vw,1.15rem);color:#E8C97A;font-style:italic;letter-spacing:0.04em;margin-bottom:1rem;opacity:0.9}
+  .hero-typed{font-family:'JetBrains Mono',monospace;font-size:clamp(0.9rem,2.2vw,1.2rem);color:var(--purple);margin-bottom:1.5rem;min-height:1.8rem}
+  .cursor{display:inline-block;width:2px;height:0.9em;background:var(--purple-light);margin-left:2px;vertical-align:middle;animation:blink 0.8s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+  .hero-desc{font-size:1rem;color:var(--gray);max-width:560px;margin:0 auto 2.5rem;line-height:1.8}
+  .hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+  .btn-primary{background:var(--purple);color:var(--white);padding:0.8rem 2rem;border-radius:6px;font-weight:600;font-size:0.9rem;text-decoration:none;transition:all 0.2s}
+  .btn-primary:hover{background:var(--purple-light);transform:translateY(-2px)}
+  .btn-outline{border:1px solid var(--purple);color:var(--purple-light);padding:0.8rem 2rem;border-radius:6px;font-weight:600;font-size:0.9rem;text-decoration:none;transition:all 0.2s}
+  .btn-outline:hover{background:rgba(124,111,205,0.1);transform:translateY(-2px)}
+  .hero-stats{display:flex;gap:3rem;margin-top:4rem;padding-top:2.5rem;border-top:1px solid var(--border);justify-content:center}
+  .stat-num{font-family:'JetBrains Mono',monospace;font-size:1.8rem;color:var(--purple-light);font-weight:700}
+  .stat-label{font-size:0.75rem;color:var(--gray);text-transform:uppercase;letter-spacing:0.1em;margin-top:0.2rem}
+  section{padding:6rem 2rem;max-width:1000px;margin:0 auto;position:relative;z-index:1}
+  .section-tag{font-family:'JetBrains Mono',monospace;color:var(--purple);font-size:0.8rem;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.6rem}
+  .section-title{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;margin-bottom:0.5rem}
+  .divider{width:100%;height:1px;background:var(--border);position:relative;z-index:1}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3rem;align-items:start}
+  .about-text p{color:var(--gray);line-height:1.85;margin-bottom:1rem;font-size:0.95rem}
+  .about-text p strong{color:var(--white)}
+  .about-cards{display:flex;flex-direction:column;gap:1rem}
+  .acard{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.2rem 1.4rem;display:flex;gap:1rem;align-items:flex-start;transition:border-color 0.2s}
+  .acard:hover{border-color:rgba(124,111,205,0.4)}
+  .acard-icon{font-size:1.3rem}
+  .acard-title{font-weight:600;font-size:0.9rem;margin-bottom:0.2rem}
+  .acard-desc{font-size:0.8rem;color:var(--gray)}
+  .slider-wrapper{margin-top:2.5rem;overflow:hidden;position:relative}
+  .slider-wrapper::before,.slider-wrapper::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
+  .slider-wrapper::before{left:0;background:linear-gradient(to right,var(--bg),transparent)}
+  .slider-wrapper::after{right:0;background:linear-gradient(to left,var(--bg),transparent)}
+  .slider-track{display:flex;gap:1.5rem;animation:slide 18s linear infinite;width:max-content}
+  .slider-track:hover{animation-play-state:paused}
+  @keyframes slide{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+  .company-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.8rem 2rem;min-width:200px;display:flex;flex-direction:column;align-items:center;gap:0.6rem;transition:border-color 0.2s,transform 0.2s}
+  .company-card:hover{border-color:rgba(124,111,205,0.4);transform:translateY(-3px)}
+  .company-img{width:52px;height:52px;object-fit:contain;border-radius:8px}
+  .company-name{font-weight:600;font-size:0.88rem;text-align:center}
+  .company-role{font-size:0.74rem;color:var(--purple);text-align:center;font-family:'JetBrains Mono',monospace}
+  .current-project{display:flex;gap:1rem;align-items:flex-start;background:rgba(124,111,205,0.05);border:1px solid rgba(124,111,205,0.2);border-left:3px solid var(--purple);border-radius:10px;padding:1.5rem 1.8rem;margin:2rem 0 2.5rem}
+  .cp-dot{width:9px;height:9px;border-radius:50%;background:#4ade80;margin-top:0.5rem;flex-shrink:0;box-shadow:0 0 0 3px rgba(74,222,128,0.2);animation:pulse-green 2s ease-in-out infinite}
+  @keyframes pulse-green{0%,100%{box-shadow:0 0 0 3px rgba(74,222,128,0.2)}50%{box-shadow:0 0 0 7px rgba(74,222,128,0.06)}}
+  .cp-label{font-size:0.7rem;color:#4ade80;text-transform:uppercase;letter-spacing:0.12em;font-weight:700;margin-bottom:0.3rem;font-family:'JetBrains Mono',monospace}
+  .cp-title{font-weight:700;font-size:0.95rem;margin-bottom:0.4rem}
+  .cp-desc{font-size:0.83rem;color:var(--gray);line-height:1.65}
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin-top:3rem}
+  .skill-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.5rem;transition:border-color 0.2s,transform 0.2s}
+  .skill-card:hover{border-color:rgba(124,111,205,0.4);transform:translateY(-3px)}
+  .skill-card-title{font-weight:600;font-size:0.88rem;margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem;color:var(--purple-light);font-family:'JetBrains Mono',monospace}
+  .skill-pills{display:flex;flex-wrap:wrap;gap:0.35rem}
+  .pill{background:rgba(124,111,205,0.08);border:1px solid rgba(124,111,205,0.15);color:var(--gray);font-size:0.75rem;padding:0.2rem 0.6rem;border-radius:20px}
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;margin-top:3rem}
+  .project-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.8rem;display:flex;flex-direction:column;transition:border-color 0.2s,transform 0.2s}
+  .project-card:hover{border-color:rgba(124,111,205,0.4);transform:translateY(-4px)}
+  .project-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem}
+  .project-icon{font-size:1.6rem}
+  .project-badge{background:rgba(124,111,205,0.1);color:var(--purple-light);font-size:0.68rem;padding:0.2rem 0.55rem;border-radius:3px;font-weight:600;letter-spacing:0.05em;font-family:'JetBrains Mono',monospace}
+  .project-title{font-weight:700;font-size:0.95rem;margin-bottom:0.5rem}
+  .project-desc{font-size:0.83rem;color:var(--gray);line-height:1.65;flex:1;margin-bottom:1.2rem}
+  .project-tags{display:flex;flex-wrap:wrap;gap:0.3rem}
+  .tag{background:rgba(124,111,205,0.07);border:1px solid rgba(124,111,205,0.15);color:var(--purple-light);font-size:0.7rem;padding:0.18rem 0.55rem;border-radius:3px;font-family:'JetBrains Mono',monospace}
+  .contact-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3rem;align-items:start}
+  .contact-info p{color:var(--gray);line-height:1.8;margin-bottom:2rem;font-size:0.95rem}
+  .contact-detail{display:flex;align-items:center;gap:0.8rem;margin-bottom:1rem;color:var(--gray);font-size:0.88rem}
+  .contact-detail a{color:var(--purple-light);text-decoration:none}
+  .contact-detail a:hover{color:var(--white)}
+  .contact-form{display:flex;flex-direction:column;gap:1rem}
+  .form-group{display:flex;flex-direction:column;gap:0.35rem}
+  .form-group label{font-size:0.75rem;color:var(--gray);text-transform:uppercase;letter-spacing:0.08em;font-family:'JetBrains Mono',monospace}
+  .form-group input,.form-group textarea{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:0.8rem 1rem;color:var(--white);font-family:'Inter',sans-serif;font-size:0.88rem;outline:none;transition:border-color 0.2s}
+  .form-group input:focus,.form-group textarea:focus{border-color:var(--purple)}
+  .form-group textarea{resize:vertical;min-height:110px}
+  .form-submit{background:var(--purple);color:var(--white);padding:0.85rem;border:none;border-radius:6px;font-weight:700;font-size:0.88rem;cursor:pointer;transition:background 0.2s;font-family:'Inter',sans-serif}
+  .form-submit:hover{background:var(--purple-light)}
+  footer{text-align:center;padding:2rem;border-top:1px solid var(--border);color:var(--gray);font-size:0.8rem;position:relative;z-index:1}
+  footer span{color:var(--purple-light);font-family:'JetBrains Mono',monospace}
+  .fade-in{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease}
+  .fade-in.visible{opacity:1;transform:translateY(0)}
+  @media(max-width:768px){nav{padding:1rem 1.5rem}.nav-center{display:none}.about-grid,.contact-wrapper{grid-template-columns:1fr;gap:2rem}.hero-stats{gap:1.5rem}section{padding:4rem 1.5rem}}
+</style>
+</head>
+<body>
+<canvas id="stars-canvas"></canvas>
+<nav>
+  <div class="nav-logo">EK ✦ </div>
+  <ul class="nav-center">
+    <li><a href="#about">About</a></li>
+    <li><a href="#clients">Clients</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="resume.pdf" download class="nav-resume">⬇ Resume</a>
+</nav>
+
+<div class="hero" id="home">
+  <canvas id="stars-canvas" style="position:absolute;inset:0;z-index:0;pointer-events:none;"></canvas>
+  <div class="hero-content">
+    <div class="hero-tag">AI & Data Engineer · Germany</div>
+    <p class="hero-greeting">Hello, I'm <span>Eman</span></p>
+    <div class="hero-tagline">Turning data into intelligence. One pipeline at a time.</div>
+    <div class="hero-typed"><span id="typed-text"></span><span class="cursor"></span></div>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Get in Touch</a>
+      <a href="https://www.linkedin.com/in/eman-khadim-13ek" target="_blank" class="btn-outline">💼 LinkedIn</a>
+      <a href="https://github.com/emankhadim" target="_blank" class="btn-outline">🐙 GitHub</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">3+</div><div class="stat-label">Years Experience</div></div>
+      <div><div class="stat-num">4</div><div class="stat-label">Companies in Germany</div></div>
+      <div><div class="stat-num">M.Sc.</div><div class="stat-label">Artificial Intelligence</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<section id="about" class="fade-in">
+  <div class="section-tag">// about_me</div>
+  <div class="section-title">Who I Am</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a <strong>AI & Data Engineer</strong> based in Germany, building multi-agent AI systems, RAG-to-RAFT pipelines, and enterprise chatbots connected to large-scale internal data infrastructure.</p>
+      <p>I hold an <strong>M.Sc. in Artificial Intelligence</strong> from Friedrich-Alexander-Universität Erlangen-Nürnberg. My experience spans AI engineering, data engineering, and MLOps across leading German companies.</p>
+    </div>
+    <div class="about-cards">
+      <div class="acard"><div class="acard-icon">🤖</div><div><div class="acard-title">Generative AI</div><div class="acard-desc">RAG, RAFT, multi-agent systems, MCP, LangChain, LangGraph, prompt engineering</div></div></div>
+      <div class="acard"><div class="acard-icon">🏗️</div><div><div class="acard-title">Data Engineering</div><div class="acard-desc">ETL pipelines, PostgreSQL, Snowflake, Docker, AWS, production data systems</div></div></div>
+      <div class="acard"><div class="acard-icon">🎓</div><div><div class="acard-title">M.Sc. Artificial Intelligence</div><div class="acard-desc">FAU Erlangen-Nürnberg, Germany</div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="clients" class="fade-in">
+  <div class="section-tag">// clients</div>
+  <div class="section-title">Who I've Worked With</div>
+  <p style="color:var(--gray);margin-top:0.6rem;font-size:0.92rem;max-width:520px;">Delivered AI and data engineering solutions for industry-leading companies across Germany.</p>
+  <div class="current-project">
+    <div class="cp-dot"></div>
+    <div>
+      <div class="cp-label">Active Project</div>
+      <div class="cp-title">Migrating RAG Pipeline to RAFT</div>
+      <div class="cp-desc">Upgrading an enterprise knowledge chatbot from RAG to Retrieval-Augmented Fine-Tuning (RAFT), connecting Client Corporate Data Hub and multiple internal databases via multi-agent architecture and MCP.</div>
+    </div>
+  </div>
+  <div class="slider-wrapper">
+    <div class="slider-track">
+      <div class="company-card"><img class="company-img" src="bmw.png" alt="BMW"/><div class="company-name">BMW AG</div><div class="company-role">Generative AI Engineer</div></div>
+      <div class="company-card"><img class="company-img" src="db.png" alt="Deutsche Bank"/><div class="company-name">Deutsche Bank</div><div class="company-role">AI & Data Engineer</div></div>
+      <div class="company-card"><img class="company-img" src="mbas.jpeg" alt="Minebea"/><div class="company-name">Minebea AccessSolutions</div><div class="company-role">Data Engineer</div></div>
+      <div class="company-card"><img class="company-img" src="tribar.jpeg" alt="Tribar"/><div class="company-name">Tribar Software GmbH</div><div class="company-role">Data Engineer</div></div>
+      <div class="company-card"><img class="company-img" src="bmw.png" alt="BMW"/><div class="company-name">BMW AG</div><div class="company-role">Generative AI Engineer</div></div>
+      <div class="company-card"><img class="company-img" src="db.png" alt="Deutsche Bank"/><div class="company-name">Deutsche Bank</div><div class="company-role">AI & Data Engineer</div></div>
+      <div class="company-card"><img class="company-img" src="mbas.jpeg" alt="Minebea"/><div class="company-name">Minebea AccessSolutions</div><div class="company-role">Data Engineer</div></div>
+      <div class="company-card"><img class="company-img" src="tribar.jpeg" alt="Tribar"/><div class="company-name">Tribar Software GmbH</div><div class="company-role">Data Engineer</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="skills" class="fade-in">
+  <div class="section-tag">// skills</div>
+  <div class="section-title">What I Work With</div>
+  <div class="skills-grid">
+    <div class="skill-card"><div class="skill-card-title">🤖 Generative AI</div><div class="skill-pills"><span class="pill">RAG</span><span class="pill">RAFT</span><span class="pill">LangChain</span><span class="pill">LangGraph</span><span class="pill">MCP</span><span class="pill">OpenAI</span><span class="pill">HuggingFace</span><span class="pill">Multi-Agent</span><span class="pill">Prompt Engineering</span></div></div>
+    <div class="skill-card"><div class="skill-card-title">🏗️ Data Engineering</div><div class="skill-pills"><span class="pill">Python</span><span class="pill">SQL</span><span class="pill">PostgreSQL</span><span class="pill">Snowflake</span><span class="pill">ETL/ELT</span><span class="pill">FAISS</span><span class="pill">FastAPI</span><span class="pill">Pandas</span></div></div>
+    <div class="skill-card"><div class="skill-card-title">☁️ Cloud & DevOps</div><div class="skill-pills"><span class="pill">AWS Lambda</span><span class="pill">AWS S3</span><span class="pill">AWS RDS</span><span class="pill">Docker</span><span class="pill">Kubernetes</span><span class="pill">Git</span><span class="pill">CI/CD</span></div></div>
+    <div class="skill-card"><div class="skill-card-title">🔬 ML & Research</div><div class="skill-pills"><span class="pill">PyTorch</span><span class="pill">YOLO</span><span class="pill">OpenCV</span><span class="pill">SentenceTransformers</span><span class="pill">LLM Evaluation</span><span class="pill">Computer Vision</span></div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="projects" class="fade-in">
+  <div class="section-tag">// projects</div>
+  <div class="section-title">Things I've Built</div>
+  <div class="projects-grid">
+    <div class="project-card"><div class="project-top"><div class="project-icon">🧠</div><span class="project-badge">THESIS</span></div><div class="project-title">AI Robotic Disassembly · Computer Vision</div><div class="project-desc">End-to-end YOLO-based computer vision pipeline for detecting and localizing industrial components. Trained on custom annotated datasets, integrated into robotic automation workflows.</div><div class="project-tags"><span class="tag">PyTorch</span><span class="tag">YOLO</span><span class="tag">OpenCV</span><span class="tag">Python</span></div></div>
+    <div class="project-card"><div class="project-top"><div class="project-icon">📄</div><span class="project-badge">PERSONAL</span></div><div class="project-title">RAG Document QA System</div><div class="project-desc">Lightweight RAG-based document retrieval and QA system using SentenceTransformers, FAISS, and FastAPI. Deployed via Docker Compose with monitoring for embedding generation and query latency.</div><div class="project-tags"><span class="tag">FAISS</span><span class="tag">FastAPI</span><span class="tag">Docker</span><span class="tag">LangChain</span></div></div>
+    <div class="project-card"><div class="project-top"><div class="project-icon">⚙️</div><span class="project-badge">PERSONAL</span></div><div class="project-title">ETL Pipeline · PostgreSQL + Dashboard</div><div class="project-desc">Python-based ETL pipeline with automated extraction, transformation, loading into PostgreSQL, integrated data-quality validation, logging, and live Plotly/Dash dashboarding.</div><div class="project-tags"><span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">Plotly</span><span class="tag">ETL</span></div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="contact" class="fade-in">
+  <div class="section-tag">// contact</div>
+  <div class="section-title">Get in Touch</div>
+  <div class="contact-wrapper">
+    <div class="contact-info">
+      <p>Open to AI Engineer and Data Engineer roles and freelance projects. Feel free to reach out.</p>
+      <div class="contact-detail">📍 <span>Germany</span></div>
+      <div class="contact-detail">📧 <a href="mailto:emankhadim13@gmail.com">emankhadim13@gmail.com</a></div>
+      <div class="contact-detail">💼 <a href="https://www.linkedin.com/in/eman-khadim-13ek" target="_blank">linkedin.com/in/eman-khadim-13ek</a></div>
+      <div class="contact-detail">🐙 <a href="https://github.com/emankhadim" target="_blank">github.com/emankhadim</a></div>
+    </div>
+    <form class="contact-form" action="https://formspree.io/f/xojploye" method="POST">
+      <div class="form-group"><label>Your Name</label><input type="text" name="name" placeholder="Max Mustermann" required/></div>
+      <div class="form-group"><label>Email</label><input type="email" name="email" placeholder="max@company.de" required/></div>
+      <div class="form-group"><label>Message</label><textarea name="message" placeholder="Hi Eman, I'd like to discuss..." required></textarea></div>
+      <button type="submit" class="form-submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer><p>Built by <span>Eman Khadim</span> &nbsp;·&nbsp; AI & Data Engineer &nbsp;·&nbsp; Germany</p></footer>
+
+<script>
+const canvas = document.getElementById('stars-canvas') || document.getElementById('starfield');
+const ctx = canvas.getContext('2d');
+let stars = [];
+function resize(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+function initStars(){
+  stars = [];
+  for(let i=0;i<150;i++) stars.push({ x:Math.random()*canvas.width, y:Math.random()*canvas.height, r:Math.random()*1.3+0.2, alpha:Math.random()*0.5+0.1, twinkleSpeed:Math.random()*0.003+0.0008, twinkleDir:Math.random()>0.5?1:-1 });
+}
+function drawStars(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  stars.forEach(s=>{
+    s.alpha += s.twinkleSpeed * s.twinkleDir;
+    if(s.alpha>=0.8||s.alpha<=0.05) s.twinkleDir*=-1;
+    ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(200,200,255,${s.alpha})`; ctx.fill();
+    if(s.r>1.1){ ctx.beginPath(); ctx.arc(s.x,s.y,s.r*2.5,0,Math.PI*2); ctx.fillStyle=`rgba(180,170,255,${s.alpha*0.12})`; ctx.fill(); }
+  });
+  requestAnimationFrame(drawStars);
+}
+resize(); initStars(); drawStars();
+window.addEventListener('resize',()=>{ resize(); initStars(); });
+
+// TYPED TEXT
+const roles = ['Generative AI Engineer', 'Data Engineer', 'RAG / RAFT Developer', 'Multi-Agent Systems Builder'];
+let ri=0, ci=0, deleting=false;
+const typedEl = document.getElementById('typed-text');
+function type(){
+  if(!typedEl) return;
+  const word = roles[ri];
+  if(!deleting){ typedEl.textContent = word.slice(0,++ci); if(ci===word.length){ deleting=true; setTimeout(type,1800); return; } }
+  else { typedEl.textContent = word.slice(0,--ci); if(ci===0){ deleting=false; ri=(ri+1)%roles.length; } }
+  setTimeout(type, deleting?50:85);
+}
+type();
+const observer = new IntersectionObserver(entries=>{ entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); }); },{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+const sections = document.querySelectorAll('section');
+const navLinks = document.querySelectorAll('.nav-center a');
+window.addEventListener('scroll',()=>{ let current=''; sections.forEach(s=>{ if(window.scrollY>=s.offsetTop-120) current=s.id; }); navLinks.forEach(a=>{ a.style.color=a.getAttribute('href')==='#'+current?'#fff':''; }); });
+</script>
+</body>
+</html>
