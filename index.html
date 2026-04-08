@@ -83,6 +83,16 @@
   .project-desc{font-size:0.83rem;color:var(--gray);line-height:1.65;flex:1;margin-bottom:1.2rem}
   .project-tags{display:flex;flex-wrap:wrap;gap:0.3rem}
   .tag{background:rgba(124,111,205,0.07);border:1px solid rgba(124,111,205,0.15);color:var(--purple-light);font-size:0.7rem;padding:0.18rem 0.55rem;border-radius:3px;font-family:'JetBrains Mono',monospace}
+  .cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;margin-top:3rem}
+  .cert-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.8rem;display:flex;flex-direction:column;transition:border-color 0.2s,transform 0.2s;position:relative;overflow:hidden}
+  .cert-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--purple)}
+  .cert-card:hover{border-color:rgba(124,111,205,0.4);transform:translateY(-4px)}
+  .cert-icon{font-size:1.6rem;margin-bottom:1rem}
+  .cert-category{font-family:'JetBrains Mono',monospace;color:var(--purple);font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;margin-bottom:0.5rem}
+  .cert-title{font-weight:700;font-size:0.95rem;margin-bottom:0.3rem;color:var(--white)}
+  .cert-issuer{font-size:0.8rem;color:var(--gray);margin-bottom:1.4rem}
+  .cert-btn{display:inline-flex;align-items:center;gap:0.4rem;background:transparent;border:1px solid var(--purple);color:var(--purple-light);padding:0.45rem 1rem;border-radius:5px;font-family:'JetBrains Mono',monospace;font-size:0.75rem;text-decoration:none;transition:all 0.2s;width:fit-content}
+  .cert-btn:hover{background:rgba(124,111,205,0.15);color:var(--white)}
   .contact-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3rem;align-items:start}
   .contact-info p{color:var(--gray);line-height:1.8;margin-bottom:2rem;font-size:0.95rem}
   .contact-detail{display:flex;align-items:center;gap:0.8rem;margin-bottom:1rem;color:var(--gray);font-size:0.88rem}
@@ -112,6 +122,7 @@
     <li><a href="#clients">Clients</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certifications</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <a href="resume.pdf" download class="nav-resume">⬇ Resume</a>
@@ -210,6 +221,41 @@
 
 <div class="divider"></div>
 
+<section id="certifications" class="fade-in">
+  <div class="section-tag">// certifications</div>
+  <div class="section-title">Certificates & Training</div>
+  <p style="color:var(--gray);margin-top:0.5rem;font-size:0.92rem;max-width:520px;">Verified credentials in data engineering and AI.</p>
+  <div class="cert-grid">
+
+    <div class="cert-card">
+      <div class="cert-icon">❄️</div>
+      <div class="cert-category">Data Engineering</div>
+      <div class="cert-title">Snowflake Data Warehouse</div>
+      <div class="cert-issuer">Snowflake Inc.</div>
+      <a href="snowflake-cert.pdf" target="_blank" class="cert-btn">View Certificate →</a>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-icon">📊</div>
+      <div class="cert-category">Data Visualization</div>
+      <div class="cert-title">Tableau Training</div>
+      <div class="cert-issuer">Tableau</div>
+      <a href="tableau-cert.pdf" target="_blank" class="cert-btn">View Certificate →</a>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-icon">🤖</div>
+      <div class="cert-category">Artificial Intelligence</div>
+      <div class="cert-title">AI Training</div>
+      <div class="cert-issuer">Samsung Campus</div>
+      <a href="samsung-cert.pdf" target="_blank" class="cert-btn">View Certificate →</a>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
 <section id="contact" class="fade-in">
   <div class="section-tag">// contact</div>
   <div class="section-title">Get in Touch</div>
@@ -254,8 +300,6 @@ function drawStars(){
 }
 resize(); initStars(); drawStars();
 window.addEventListener('resize',()=>{ resize(); initStars(); });
-
-// TYPED TEXT
 const roles = ['Generative AI Engineer', 'Data Engineer', 'RAG / RAFT Developer', 'Multi-Agent Systems Builder'];
 let ri=0, ci=0, deleting=false;
 const typedEl = document.getElementById('typed-text');
